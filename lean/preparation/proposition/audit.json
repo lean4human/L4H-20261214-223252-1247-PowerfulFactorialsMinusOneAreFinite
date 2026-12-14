@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n＝0、1 给出零并排除，n＝2 给出强幂数一。阈值下界的选择只涉及有限前缀。",
+      "clause": "factorial-minus-one-finiteness",
+      "conclusion": "若 S 非空且有限，可取 N 为 3 和 max(S)+1 的较大者，S 为空可取 N＝3。反向由 S⊆{0,…,N−1} 得有限。",
+      "definitions": "取集合 S＝{n∈ℕ | n!−1 为正强幂数}。对 n≥3，集合成员资格恰好是 Lean 括号内的素因子整除谓词。",
+      "dependencies": "所用数学事实是自然数有限集合等价于有界，以及尾部自然减法与整数减一一致。固定文件第 1 行导入 Mathlib。",
+      "hypotheses": "下标为自然数，阶乘后固定减一。阈值 N≥3 使尾部每个阶乘值减一都为正。",
+      "nonvacuity": "每个允许的 N 都有无限多的 n≥N。n＝2 确实属于 S，n＝3 给出五且不属于 S。",
+      "quantifiers": "README 第 5 行的有限多个下标对应 Target 第 4–7 行的存在自然数 N，使所有 n≥N 都不满足强幂条件。",
+      "scope_and_credit": "Erdős 在 Er76d 印刷页 32 的有限性预期同时提到两种数列各两个符号。这一条录入阶乘减一的完整分问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数一没有素因子而满足条件。零虽满足裸整除蕴涵，却在题面正整数定义域外并被尾部下界排除。",
+      "clause": "prime-square-divisibility",
+      "conclusion": "内层谓词表达强幂性。外层否定表达给定尾部下标的值具有一个指数恰为一的素因子。",
+      "definitions": "在任意正整数 m 的素因子分解中，每个出现的素数指数至少为二，当且仅当所有素因子 p 都有 p²∣m。",
+      "dependencies": "使用自然数整除、幂和 Nat.Prime 的标准含义。素因子分解解释等价，Erdős 印刷页 31 给出指数阈值。",
+      "hypotheses": "冻结稿第 13 行要求 m 为正。Lean 第 4–5 行把第 6–7 行的测试置于 n≥3 的尾部，因而 m＝n!−1≥5。",
+      "nonvacuity": "m＝5 的素数 p＝5 满足 5∣5 而 25 不整除 5，展示了内层谓词确能在尾部失败。",
+      "quantifiers": "对每个自然数 p，先要求 Nat.Prime p，再要求 p 整除 m，随后要求 p 的平方也整除 m。",
+      "scope_and_credit": "Er76d 印刷页 31 的 r-强幂定义取 r＝2，与 Bloom 第 936 题题干和 Cushing–Pascoe 第 2 页的定义相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文明确值一属于强幂数，值零在定义域外。加入下标零以及取尾部 n≥3 均只涉及有限个初值。",
+      "clause": "chinese-statement",
+      "conclusion": "中文题面和英文题面询问同一个下标集合是否有限，目标给出其等价的最终不再出现强幂值形式。",
+      "definitions": "中文第 35 行的正整数及素因子约定应用于第 31 行的阶乘减一。两个语言的公式都用同一阶乘和固定负号。",
+      "dependencies": "逐字回读了冻结稿第 31、35 行与管理投影第 18、20 行，并用 KaTeX 0.19.1 核对公式生成的 HTML 和 MathML。",
+      "hypotheses": "中文假设明确 n 取非负整数。保存题面中的公式经同版 KaTeX 渲染为阶乘号、减号和常数一。",
+      "nonvacuity": "中文的「只有有限多个」允许有例外，下标二的值一就是一个。任一给定尾部仍含无限多个自然数下标。",
+      "quantifiers": "中文第 31 行对产生强幂数的全部下标问有限性，Lean 第 5–7 行给出第 4 行所取阈值之后的全称断言。",
+      "scope_and_credit": "中文题名附 Erdős 第 936 题，明确写阶乘减一。Erdős 原文第 32 页和 Bloom 索引对应同一个负号分问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项 3!−1＝5 已在尾部，五只能提供一个素因子的一次幂，故这项不满足强幂条件。",
+      "clause": "finite-prefix",
+      "conclusion": "正强幂下标集合与其限制在 n≥3 的子集只差下标二。去掉这一项后，集合的有限和无界两种性质分别等价。",
+      "definitions": "0!＝1!＝1，2!＝2，因而减一的前三项为零、零、一。从 n＝3 开始，阶乘减一为正且随 n 严格增大。",
+      "dependencies": "根据阶乘初值以及后继阶乘公式直接核实前三项与正性。自然数减法在此处和普通减一一致。",
+      "hypotheses": "取阈值至少三保证减法不截断且结果为正。原刊从正下标起算或按冻结稿扩到非负下标，有限性等价。",
+      "nonvacuity": "阈值可以是任意足够大的自然数，且每一个这样的尾部都有成员。下标二的强幂值不妨碍证明尾部有限。",
+      "quantifiers": "冻结稿定义对 n∈ℕ。由于 N≥3 且全称断言只在 n≥N 时生效，Lean 比较的是自然数下标的尾部。",
+      "scope_and_credit": "第 4–5 行的阈值是冻结稿处理域边界的表达选择。它保留 Er76d 第 32 页所问的下标有限性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "前三项都不会单独决定否证。把 n≥B 改写成任给 B 存在 n>B 也等价，只需把下界推进一位。",
+      "clause": "negation-unbounded-indices",
+      "conclusion": "任给 B，将 N 取 max(3,B)，由否定取得所需 n。反向若目标给出 N，就取 B＝N 得到与其尾部断言冲突的 n。",
+      "definitions": "任意大下标指满足条件的自然数下标集合无上界。对自然数集合，无界与无限等价。",
+      "dependencies": "依赖经典逻辑下的双重否定消去与自然数集合的有限性和有界性等价。Lean 源码给出整个封闭命题。",
+      "hypotheses": "在否证方向使用经典量词否定和自然数序。所取 n≥3 确保见证值是正整数。",
+      "nonvacuity": "一个强幂例只能越过有限多个给定下界，否证需要对每个下界得到见证。n＝2 的值一因此只是有限前缀例。",
+      "quantifiers": "整式的经典否定等价于对每个自然数 B 存在 n≥max(3,B)，使每个整除 n!−1 的素数的平方都整除它。",
+      "scope_and_credit": "冻结稿第 43、47 行的价值说明正确解释 Erdős 阶乘减一分问的否证方向。它针对本题的完整下标域。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c4b9383da12ab4dae85f538c3d451b3468141b8f8a918d87312f6b713a6cdfa",
+  "repository": "lean4human/L4H-20261214-223252-1247-PowerfulFactorialsMinusOneAreFinite",
+  "reviewer_operation": "site-review-Xhri7ohDtaGShMoc081By2LSvhtZzbFRKn4wHbThgow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读 Er76d 印刷页 32（PDF 第 8 页）的扫描。该段先写 2^n±1 与 n!±1 的强幂部分估计，再说 “One would expect that these numbers can be powerful for only a finite number of n.” 第 31 页定义指数下界，Bloom 第 936 题题干明确重述有限性。固定负号和阶乘后，文字与 Lean 的强幂判据在 n≥3 完全一致。有限前缀的增删不影响下标有限性。取严格高于全部符合条件下标且至少为三的 N 得到 Lean 目标，反向由 N 得到有限上界。经典否定给出对每个下界都存在一个满足强幂性的下标，完整回答该分问的否证方向。 若把原段的有限性预期读作四支下标集合的并集有限，它等价于四支分别有限，本候选完整刻画其中固定的一支。",
+  "source_digest": "e9aba2871573c57207299fbcb75223e7f4d6f1fa48eecd5fe210bcd05eb78d50",
+  "target_id": "proposition"
+}
