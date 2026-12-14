@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "384402021b82ac9cf49430b38824daf976335776a7ad7459ad697416b10ab622",
-      "source": {
-        "revision": "0451de7d57511d562f00506bf63c51a214d2a3ec",
-        "path": "README.md",
-        "sha256": "e9aba2871573c57207299fbcb75223e7f4d6f1fa48eecd5fe210bcd05eb78d50",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for factorials minus one.",
-        "prior_credit": "David Cushing and J. E. Pascoe’s Theorem 4.1 covers this branch under the abc conjecture. They state the negative shift as Exercise 4.4. The Formal Conjectures authors recorded the finiteness statement in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Are there only finitely many indices $n$ for which $n!-1$ is a powerful positive integer?",
@@ -35,7 +23,43 @@
           "title": "阶乘减一中强幂数的有限性（Erdős 第 936 题）",
           "value": "该目标刻画阶乘减一产生强幂数的下标是否有限。其否定断言任意大的下界以上仍有下标产生强幂数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n＝0、1 得零，n＝2 得一，n＝3 得五。零被文字定义排除，一满足强幂定义，五由素因子五见证非强幂。有限前缀的取舍保持有限性及其否定。",
+        "correspondence": {
+          "conclusion": "正强幂值的下标集合有限当且仅当存在 N≥3，使 n≥N 时所有值都不具强幂性。否证等价于满足强幂性的下标无界。",
+          "correspondence": "README 第 5、13 行及第 31、35 行准确对应 Target 第 3–8 行。由有限集合的上界构造 N，并由 N 将全部符合条件的下标放入有限前缀，即得双向等价。",
+          "definitions": "Er76d 印刷页 31（PDF 第 7 页）定义 r-强幂数的各素因子指数至少为 r。取 r＝2，在正整数上等价于冻结稿和 Target 所写的平方整除条件。",
+          "hypotheses": "n 是非负整数，数列为阶乘减一。Target 中 N≥3 保证被实际测试的每个 n!−1 都为正。",
+          "reviewer": "site-review-Xhri7ohDtaGShMoc081By2LSvhtZzbFRKn4wHbThgow",
+          "scope": "批准的是 Er76d 对阶乘减一提出的有限性分问。原段还列出阶乘加一和两个二的幂偏移分支，并提出估计相应 r-强幂部分的问题。",
+          "source_statement": "Er76d 印刷页 32（PDF 第 8 页）下部紧接两个正负号数列的一句为 “One would expect that these numbers can be powerful for only a finite number of n.” 本条对应 n!−1。"
+        },
+        "dependencies": "使用阶乘正性与增长、自然数整除和有限性等价于有界。abc 条件结论用于检查引文适用范围。此次审查限于文献、冻结字节、静态语义和 KaTeX 渲染。",
+        "domains": "自然数下标和素数见证均为 ℕ。文字定义将强幂值限制为正整数，Lean 的尾部下界保证该限制。n≥2 时数列严格递增，值有限与下标有限一致。",
+        "evidence": {
+          "audit_sha256": "82666c5122d848c83f73201c336e7afd2f734027b34a521ffc4bd9fd85c6bcc5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c4b9383da12ab4dae85f538c3d451b3468141b8f8a918d87312f6b713a6cdfa"
+        },
+        "nonvacuity": "任意允许的阈值之后仍有无限多个自然数下标。初值一给出实际的强幂值，五给出实际的非强幂值。检验这两个初值并不预判尾部。",
+        "preparer": "site-publication-0451de7d57511d562f00506bf63c51a214d2a3ec",
+        "reviewer": "site-review-Xhri7ohDtaGShMoc081By2LSvhtZzbFRKn4wHbThgow",
+        "source_sha256": "e9aba2871573c57207299fbcb75223e7f4d6f1fa48eecd5fe210bcd05eb78d50",
+        "target_digest": "384402021b82ac9cf49430b38824daf976335776a7ad7459ad697416b10ab622"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for factorials minus one.",
+        "path": "README.md",
+        "prior_credit": "David Cushing and J. E. Pascoe’s Theorem 4.1 covers this branch under the abc conjecture. They state the negative shift as Exercise 4.4. The Formal Conjectures authors recorded the finiteness statement in Lean.",
+        "revision": "0451de7d57511d562f00506bf63c51a214d2a3ec",
+        "sha256": "e9aba2871573c57207299fbcb75223e7f4d6f1fa48eecd5fe210bcd05eb78d50"
+      },
+      "state": "ready",
+      "target_digest": "384402021b82ac9cf49430b38824daf976335776a7ad7459ad697416b10ab622"
     }
   }
 }
